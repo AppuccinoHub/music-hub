@@ -1,8 +1,8 @@
-# Non ci penso più — lyric video
+# Music Hub
 
-**Live page:** https://appuccinohub.github.io/non-ci-penso-piu/
+**Live page:** https://appuccinohub.github.io/music-hub/
 
-**Direct video:** https://appuccinohub.github.io/non-ci-penso-piu/non-ci-penso-piu.mp4
+**Direct video (Non ci penso più):** https://appuccinohub.github.io/music-hub/non-ci-penso-piu.mp4
 
 Open the live page on your phone to watch the video or download it.
 

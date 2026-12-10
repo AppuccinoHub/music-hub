@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Non ci penso più</title>
-<meta name="description" content="Lyric video: Non ci penso più">
+<title>Music Hub</title>
+<meta name="description" content="Music Hub – lyric videos">
 <style>
   :root { --bg:#140b12; --card:#22121c; --gold:#f5c46b; --pink:#ff5fa8; --text:#fff4e6; --muted:#e6c9b0; }
   * { box-sizing: border-box; }
@@ -14,15 +14,19 @@
     background: radial-gradient(1200px 600px at 50% -10%, #4a1d2e 0%, #2a1220 40%, var(--bg) 100%);
     display: flex; justify-content: center;
   }
-  main { width: 100%; max-width: 960px; padding: 28px 16px 40px; text-align: center; }
-  h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); margin: 6px 0 4px; letter-spacing: .5px;
+  main { width: 100%; max-width: 1100px; padding: 28px 16px 40px; text-align: center; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4rem); margin: 6px 0 4px; letter-spacing: .5px;
        background: linear-gradient(90deg, var(--gold), #ffe7b0, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { color: var(--muted); font-size: 1.1rem; margin: 0 0 20px; }
+  .sub { color: var(--muted); font-size: 1.1rem; margin: 0 0 24px; }
   .lights { font-size: 1.4rem; letter-spacing: .6em; margin-left: .6em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .card { background: rgba(255,255,255,.05); border: 1px solid rgba(245,196,107,.3); border-radius: 22px;
+          padding: 18px 16px 22px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .card h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin: 0 0 14px; color: var(--gold); }
   video { width: 100%; height: auto; display: block; border-radius: 16px; background: #000;
           box-shadow: 0 12px 40px rgba(0,0,0,.55), 0 0 0 2px rgba(245,196,107,.35); }
   .btn {
-    display: block; width: 100%; max-width: 520px; margin: 26px auto 8px; padding: 20px 24px;
+    display: block; width: 100%; max-width: 520px; margin: 22px auto 8px; padding: 20px 24px;
     font-size: 1.6rem; font-weight: 700; color: #2a0f18; text-decoration: none; border: 0; border-radius: 18px; cursor: pointer;
     background: linear-gradient(90deg, #ffd27a, #ffb347 60%, #ff8fb8);
     box-shadow: 0 8px 24px rgba(255,150,90,.35);
@@ -39,16 +43,22 @@
 </head>
 <body>
 <main>
-  <div class="lights" aria-hidden="true">🎄✨🎄</div>
-  <h1>Non ci penso più</h1>
-  <p class="sub">Lyric video</p>
+  <div class="lights" aria-hidden="true">🎄✨🎵</div>
+  <h1>Music Hub</h1>
+  <p class="sub">Lyric videos</p>
 
-  <video id="player" controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg">
-    <source src="non-ci-penso-piu.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
+  <div class="cards">
+    <!-- Song card: add more <section class="card"> blocks here for future songs -->
+    <section class="card">
+      <h2>Non ci penso più</h2>
+      <video id="player" controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg">
+        <source src="non-ci-penso-piu.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
 
-  <a id="dl" class="btn" href="non-ci-penso-piu.mp4" download="Non-ci-penso-piu.mp4">⬇ Download video</a>
+      <a id="dl" class="btn" href="non-ci-penso-piu.mp4" download="Non-ci-penso-piu.mp4">⬇ Download video</a>
+    </section>
+  </div>
 
   <div class="steps">
     <h2>On iPhone</h2>
