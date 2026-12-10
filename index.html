@@ -51,12 +51,22 @@
     <!-- Song card: add more <section class="card"> blocks here for future songs -->
     <section class="card">
       <h2>Non ci penso più</h2>
-      <video id="player" controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg">
+      <video controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg">
         <source src="non-ci-penso-piu.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
 
-      <a id="dl" class="btn" href="non-ci-penso-piu.mp4" download="Non-ci-penso-piu.mp4">⬇ Download video</a>
+      <a class="btn dl" href="non-ci-penso-piu.mp4" download="Non-ci-penso-piu.mp4">⬇ Download video</a>
+    </section>
+
+    <section class="card">
+      <h2>A Natale succede così</h2>
+      <video controls playsinline webkit-playsinline preload="metadata" poster="poster-natale.jpg">
+        <source src="a-natale-succede-cosi.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <a class="btn dl" href="a-natale-succede-cosi.mp4" download="A-Natale-succede-cosi.mp4">⬇ Download video</a>
     </section>
   </div>
 
@@ -73,27 +83,31 @@
 </main>
 <script>
 (function () {
-  var btn = document.getElementById('dl');
-  var label = btn.textContent;
-  btn.addEventListener('click', function (e) {
-    if (!window.fetch || !window.URL || !URL.createObjectURL) return; // plain link fallback
-    e.preventDefault();
-    btn.setAttribute('aria-busy', 'true');
-    btn.textContent = 'Downloading…';
-    fetch('non-ci-penso-piu.mp4')
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(function (blob) {
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = 'Non-ci-penso-piu.mp4';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-      })
-      .catch(function () { window.location.href = 'non-ci-penso-piu.mp4'; })
-      .finally(function () {
-        setTimeout(function () { btn.textContent = label; btn.removeAttribute('aria-busy'); }, 1500);
-      });
-  });
+  function setup(btn) {
+    var label = btn.textContent;
+    var file = btn.getAttribute('href');
+    var name = btn.getAttribute('download');
+    btn.addEventListener('click', function (e) {
+      if (!window.fetch || !window.URL || !URL.createObjectURL) return; // plain link fallback
+      e.preventDefault();
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Downloading…';
+      fetch(file)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function (blob) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        })
+        .catch(function () { window.location.href = file; })
+        .finally(function () {
+          setTimeout(function () { btn.textContent = label; btn.removeAttribute('aria-busy'); }, 1500);
+        });
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.dl'), setup);
 })();
 </script>
 </body>
